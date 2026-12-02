@@ -24,10 +24,19 @@
 #    been installed, some of these are present as side effects and the game
 #    starts anyway. On a clean install it fails with a chain of "cannot
 #    open shared object file" errors, one library at a time.
+#
+# 3. The libxml2 trap. The one library Termux itself packages in this
+#    chain is libxml2, and a Termux update renamed its soname from .so.2
+#    to .so.16 - so SDL2, which still asks for .so.2, stops loading and
+#    the game dies. The Debian copies above are safe because Termux does
+#    not own those filenames, but anything Termux packages can move under
+#    an upgrade. So libxml2 is kept in ~/games/runtime/lib, a folder no
+#    upgrade touches, under the name SDL2 expects.
 
 set -eu
 
 DEST="$HOME/games/starbound"
+RT="$HOME/games/runtime/lib"
 WORK="$HOME/.cache/starbound-deps"
 INSTALLER="${1:-}"
 DEB="http://ftp.debian.org/debian/pool/main"
@@ -86,6 +95,15 @@ done
 for icu in libicudata libicui18n libicuio libicutest libicutu libicuuc; do
     real=$(ls "$icu.so.76."* 2>/dev/null | head -1)
     [ -n "$real" ] && [ ! -e "$icu.so.76" ] && ln -sf "$real" "$icu.so.76"
+done
+
+echo "==> Pinning libxml2 where no pkg upgrade can reach it"
+# Termux renamed libxml2's soname to .so.16; SDL2 still wants .so.2.
+# Freeze a copy under that name in the game's own folder, so an upgrade
+# can never remove it. run.sh puts this folder first on the library path.
+mkdir -p "$RT"
+for f in "$PREFIX"/glibc/lib/libxml2.so.*; do
+    [ -f "$f" ] && cp "$f" "$RT/libxml2.so.2"
 done
 
 echo "==> Extracting the GOG installer"
@@ -164,8 +182,11 @@ echo "==> Writing launcher"
 cat > "$DEST/run.sh" << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
 # Starbound - x86_64 under box64, with a /tmp redirect shim preloaded.
+# libxml2 is pinned in ~/games/runtime/lib so a Termux upgrade can't
+# break it; that folder goes first on the library path.
 G="/data/data/com.termux/files/usr/glibc"
 D="$HOME/games/starbound"
+RT="$HOME/games/runtime/lib"
 
 glibc-runner --shell "pulseaudio-start >/dev/null 2>&1; \
 export DISPLAY=:0; \
@@ -174,7 +195,7 @@ export TU_DEBUG=noconform; \
 export SDL_AUDIODRIVER=pulseaudio; \
 export PULSE_SERVER=127.0.0.1; \
 export BOX64_LD_PRELOAD=$D/tmp_redirect_x64.so; \
-export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:.; \
+export LD_LIBRARY_PATH=$RT:\$LD_LIBRARY_PATH:.; \
 cd '$D/game/data/noarch/game/linux'; \
 box64 ./starbound"
 EOF
