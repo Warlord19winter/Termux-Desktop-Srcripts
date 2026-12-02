@@ -30,13 +30,14 @@
 #    to .so.16 - so SDL2, which still asks for .so.2, stops loading and
 #    the game dies. The Debian copies above are safe because Termux does
 #    not own those filenames, but anything Termux packages can move under
-#    an upgrade. So libxml2 is kept in ~/games/runtime/lib, a folder no
-#    upgrade touches, under the name SDL2 expects.
+#    an upgrade. So libxml2 is kept in this game's own lib folder
+#    (~/games/starbound/lib), which no upgrade touches, under the name
+#    SDL2 expects.
 
 set -eu
 
 DEST="$HOME/games/starbound"
-RT="$HOME/games/runtime/lib"
+RT="$DEST/lib"
 WORK="$HOME/.cache/starbound-deps"
 INSTALLER="${1:-}"
 DEB="http://ftp.debian.org/debian/pool/main"
@@ -182,11 +183,11 @@ echo "==> Writing launcher"
 cat > "$DEST/run.sh" << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
 # Starbound - x86_64 under box64, with a /tmp redirect shim preloaded.
-# libxml2 is pinned in ~/games/runtime/lib so a Termux upgrade can't
-# break it; that folder goes first on the library path.
+# libxml2 is pinned in this game's own lib folder so a Termux upgrade
+# can't break it; that folder goes first on the library path.
 G="/data/data/com.termux/files/usr/glibc"
 D="$HOME/games/starbound"
-RT="$HOME/games/runtime/lib"
+RT="$D/lib"
 
 glibc-runner --shell "pulseaudio-start >/dev/null 2>&1; \
 export DISPLAY=:0; \
