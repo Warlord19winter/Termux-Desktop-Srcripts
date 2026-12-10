@@ -3,7 +3,7 @@
 # Desktop, Game, Code and 3d editing environment
 
 Install scripts for running a Linux desktop, emulators and games inside
-Termux on Android — no root, no proot, no chroot.
+Termux on Android — no root, no proot.
 
 Everything here was built and tested on a Snapdragon 8 Gen 3 device
 (Adreno 750) using the Turnip Vulkan driver. Other Adreno hardware should
@@ -25,8 +25,6 @@ You will also need the
 installed as an APK rather than a package.
 
 ## The two menus
-
-They are easy to confuse:
 
 - **`setup.sh`** and **`setup-gui.sh`** pick what to **install**.
 - **`play.sh`** and **`play-gui.sh`** pick what to **run**, from what you
@@ -71,7 +69,7 @@ bash setup.sh install Games factorio ~/storage/downloads/factorio_installer.sh
 | `retroarch` | many, via cores |
 
 **Games** — Factorio, Terraria, Starbound, Vintage Story, Morrowind via
-OpenMW, Mindustry, doom3 via Dhewm3, OpenRA, Minecraft via Prism Launcher.
+OpenMW, Mindustry, OpenRA, Minecraft via Prism Launcher.
 
 **Programs** — Blender, BCU, the launchers, the graphical installer menu.
 
