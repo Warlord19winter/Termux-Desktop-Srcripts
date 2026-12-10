@@ -44,16 +44,28 @@ chmod +x "$BIN"
 echo "==> Writing launcher"
 cat > "$DEST/run.sh" << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
-# Factorio - x86_64 under box64, rendering through Turnip.
+# Factorio - x86_64 under box64. Loads the pinned Mesa/Turnip in
+# ~/games/_runtime if present, else falls back to the system's.
+# Start Termux:X11 first.
+GAME="$HOME/games/factorio"
+RT="$HOME/games/_runtime"
 G="/data/data/com.termux/files/usr/glibc"
+BIN="$GAME/game/data/noarch/game/bin/x64/factorio"
+
+VKICD="$G/share/vulkan/icd.d/freedreno_icd.aarch64.json"
+[ -f "$RT/freedreno_icd.json" ] && VKICD="$RT/freedreno_icd.json"
+
+echo "Launching Factorio"
+[ -d "$RT/lib" ] && echo "  mesa: $RT  (pinned)" || echo "  mesa: system"
 
 glibc-runner --shell "pulseaudio-start >/dev/null 2>&1; \
 export DISPLAY=:0; \
-export VK_ICD_FILENAMES=$G/share/vulkan/icd.d/freedreno_icd.aarch64.json; \
+export VK_ICD_FILENAMES=$VKICD; \
 export TU_DEBUG=noconform; \
 export SDL_AUDIODRIVER=pulseaudio; \
 export PULSE_SERVER=127.0.0.1; \
-box64 '$HOME/games/factorio/game/data/noarch/game/bin/x64/factorio'"
+if [ -d '$RT/lib' ]; then export LD_LIBRARY_PATH=$RT/lib:\$LD_LIBRARY_PATH; export LIBGL_DRIVERS_PATH=$RT/dri; fi; \
+box64 '$BIN'"
 EOF
 chmod +x "$DEST/run.sh"
 

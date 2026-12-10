@@ -183,20 +183,28 @@ echo "==> Writing launcher"
 cat > "$DEST/run.sh" << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
 # Starbound - x86_64 under box64, with a /tmp redirect shim preloaded.
-# libxml2 is pinned in this game's own lib folder so a Termux upgrade
-# can't break it; that folder goes first on the library path.
+# Its own fragile lib (libxml2) is pinned in this game's lib/ folder, and
+# Mesa is pinned in ~/games/_runtime if present - neither moves on an update.
+# Start Termux:X11 first.
 G="/data/data/com.termux/files/usr/glibc"
 D="$HOME/games/starbound"
-RT="$D/lib"
+LIB="$D/lib"
+RT="$HOME/games/_runtime"
+
+VKICD="$G/share/vulkan/icd.d/freedreno_icd.aarch64.json"
+[ -f "$RT/freedreno_icd.json" ] && VKICD="$RT/freedreno_icd.json"
+
+echo "Launching Starbound"
+[ -d "$RT/lib" ] && echo "  mesa: $RT  (pinned)" || echo "  mesa: system"
 
 glibc-runner --shell "pulseaudio-start >/dev/null 2>&1; \
 export DISPLAY=:0; \
-export VK_ICD_FILENAMES=$G/share/vulkan/icd.d/freedreno_icd.aarch64.json; \
+export VK_ICD_FILENAMES=$VKICD; \
 export TU_DEBUG=noconform; \
 export SDL_AUDIODRIVER=pulseaudio; \
 export PULSE_SERVER=127.0.0.1; \
 export BOX64_LD_PRELOAD=$D/tmp_redirect_x64.so; \
-export LD_LIBRARY_PATH=$RT:\$LD_LIBRARY_PATH:.; \
+if [ -d '$RT/lib' ]; then export LD_LIBRARY_PATH=$LIB:$RT/lib:\$LD_LIBRARY_PATH:.; export LIBGL_DRIVERS_PATH=$RT/dri; else export LD_LIBRARY_PATH=$LIB:\$LD_LIBRARY_PATH:.; fi; \
 cd '$D/game/data/noarch/game/linux'; \
 box64 ./starbound"
 EOF

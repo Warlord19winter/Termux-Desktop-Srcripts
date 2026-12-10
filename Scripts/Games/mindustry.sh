@@ -250,11 +250,19 @@ cat > "$GAME_DIR/run.sh" <<EOF
 #
 # Start Termux:X11 before running.
 
+RT="\$HOME/games/_runtime"
+VKICD="$VK_ICD"
+[ -f "\$RT/freedreno_icd.json" ] && VKICD="\$RT/freedreno_icd.json"
+
+echo "Launching Mindustry"
+[ -d "\$RT/lib" ] && echo "  mesa: \$RT  (pinned)" || echo "  mesa: system"
+
 glibc-runner --shell "pulseaudio-start >/dev/null 2>&1; \\
-export VK_ICD_FILENAMES=$VK_ICD; \\
+export VK_ICD_FILENAMES=\$VKICD; \\
 export TU_DEBUG=noconform; \\
 export SDL_AUDIODRIVER=pulseaudio; \\
 export PULSE_SERVER=127.0.0.1; \\
+if [ -d '\$RT/lib' ]; then export LD_LIBRARY_PATH=\$RT/lib:\\\$LD_LIBRARY_PATH; export LIBGL_DRIVERS_PATH=\$RT/dri; fi; \\
 cd '$GAME_DIR'; \\
 box64 '$JAVA_BIN' ${JFLAGS}-jar '$JAR'"
 EOF
