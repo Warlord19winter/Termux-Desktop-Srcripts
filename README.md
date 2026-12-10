@@ -5,7 +5,7 @@
 Install scripts for running a Linux desktop, emulators and games inside
 Termux on Android — no root, no proot.
 
-Everything here was built and tested on a Snapdragon 8 Gen 3 device
+Everything here was built and tested on a Snapdragon 8 Gen 3 S24 ultra de-googled
 (Adreno 750) using the Turnip Vulkan driver. Other Adreno hardware should
 work. Mali is untested.
 
