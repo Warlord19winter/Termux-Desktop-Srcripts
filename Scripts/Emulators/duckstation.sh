@@ -72,7 +72,8 @@ echo "==> Writing launcher"
 mkdir -p "$HOME/games/roms/ps1"
 cat > "$DEST/run.sh" << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
-# DuckStation (PS1) - native ARM64 under the glibc bridge.
+# DuckStation (PS1) - native ARM64 under the glibc bridge, Vulkan via Turnip.
+# Loads the pinned Turnip ICD in ~/games/_runtime if present, else system.
 #
 # Harmless: SDL joystick/gamepad/haptic init fails - there is no gamepad
 # subsystem under Termux. Keyboard input works.
@@ -80,11 +81,18 @@ cat > "$DEST/run.sh" << 'EOF'
 # Start Termux:X11 before running.
 
 D="$HOME/games/duckstation/squashfs-root"
+RT="$HOME/games/_runtime"
 G="/data/data/com.termux/files/usr/glibc"
+
+VKICD="$G/share/vulkan/icd.d/freedreno_icd.aarch64.json"
+[ -f "$RT/freedreno_icd.json" ] && VKICD="$RT/freedreno_icd.json"
+
+echo "Launching DuckStation"
+[ -f "$RT/freedreno_icd.json" ] && echo "  turnip: $RT  (pinned)" || echo "  turnip: system"
 
 glibc-runner --shell "pulseaudio-start >/dev/null 2>&1; \
 export DISPLAY=:0; \
-export VK_ICD_FILENAMES=$G/share/vulkan/icd.d/freedreno_icd.aarch64.json; \
+export VK_ICD_FILENAMES=$VKICD; \
 export TU_DEBUG=noconform; \
 export SDL_AUDIODRIVER=pulseaudio; \
 export PULSE_SERVER=127.0.0.1; \

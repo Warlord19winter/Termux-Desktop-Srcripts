@@ -57,12 +57,13 @@ cp -r root/usr/* "$DEST"/
 echo "==> Writing launcher"
 cat > "$DEST/run.sh" << 'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
-# PCSX2 (PS2) - x86_64 AppImage under box64.
-#
+# PCSX2 (PS2) - x86_64 AppImage under box64, Vulkan via Turnip.
+# Loads the pinned Turnip ICD in ~/games/_runtime if present, else system.
 # Keep ISOs in Termux storage, not /storage - PCSX2 cannot stat files on
 # Android scoped storage.
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
+RT="$HOME/games/_runtime"
 INI="$HOME/.config/PCSX2/inis/PCSX2.ini"
 
 # PCSX2 rewrites its config on exit, so re-apply the two required
@@ -82,7 +83,10 @@ EMU=$EMU:libxcb-randr.so.0:libxcb-shape.so.0:libxcb-sync.so.1
 EMU=$EMU:libxcb-xfixes.so.0:libxcb-xkb.so.1
 EMU=$EMU:libnettle.so.8:libgnutls.so.30:libgmp.so.10
 
-glibc-runner --shell "export LD_LIBRARY_PATH=$DIR/lib; export DISPLAY=:0; export QT_QPA_PLATFORM=xcb; export DBUS_SESSION_BUS_ADDRESS=disabled:; export BOX64_EMULATED_LIBS=$EMU; cd '$DIR/bin'; box64 ./pcsx2-qt $*"
+echo "Launching PCSX2"
+[ -f "$RT/freedreno_icd.json" ] && echo "  turnip: $RT  (pinned)" || echo "  turnip: system"
+
+glibc-runner --shell "export LD_LIBRARY_PATH=$DIR/lib; export DISPLAY=:0; export QT_QPA_PLATFORM=xcb; export DBUS_SESSION_BUS_ADDRESS=disabled:; export BOX64_EMULATED_LIBS=$EMU; if [ -f '$RT/freedreno_icd.json' ]; then export VK_ICD_FILENAMES=$RT/freedreno_icd.json; fi; cd '$DIR/bin'; box64 ./pcsx2-qt $*"
 EOF
 chmod +x "$DEST/run.sh"
 
