@@ -53,9 +53,10 @@ bash setup.sh install Games factorio ~/storage/downloads/factorio_installer.sh
 
 **Desktop** — XFCE on Termux:X11, with Mesa and the Turnip Vulkan driver.
 
-| **Emulators** |
+| Emulators |
 |---|---|
 | Script | System |
+|---|---|
 | `duckstation` | PlayStation 1 |
 | `pcsx-rearmed` | PlayStation 1 |
 | `pcsx2` | PlayStation 2 |
