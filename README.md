@@ -66,7 +66,7 @@ bash setup.sh install Games factorio ~/storage/downloads/factorio_installer.sh
 | `xemu` | Original Xbox |
 | `mgba` | GBA / GB / GBC |
 | `o2em` | Magnavox Odyssey 2 |
-| `retroarch` | many, via cores |
+| `retroarch` | More Emulators via cores |
 
 **Games** — Factorio, Terraria, Starbound, Vintage Story, Morrowind via
 OpenMW, Mindustry, OpenRA, Minecraft via Prism Launcher.
