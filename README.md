@@ -1,3 +1,10 @@
+## You supply your own game files
+
+Nothing here includes copyrighted material. Emulators need their own BIOS
+or firmware images, and the commercial games need installers from GOG,
+Steam or wherever you bought them. Each script says what it needs and
+where it goes.
+
 # Termux Desktop Scripts
 
 # Desktop, Game, Code and 3d editing environment
@@ -84,14 +91,13 @@ bash setup.sh install Games factorio ~/storage/downloads/factorio_installer.sh
 | `OpenRA` ||
 | `Minecraft via Prism Launcher` |took 674.060321514s|
 
-**Programs** — Blender, BCU, the launchers, the graphical installer menu.
-
-## You supply your own game files
-
-Nothing here includes copyrighted material. Emulators need their own BIOS
-or firmware images, and the commercial games need installers from GOG,
-Steam or wherever you bought them. Each script says what it needs and
-where it goes.
+**Programs**
+| Programs ||
+|---|---|
+| `Blender` ||
+| `BCU` ||
+| `play.sh` ||
+| `play-gui.sh` ||
 
 ## How things run
 
