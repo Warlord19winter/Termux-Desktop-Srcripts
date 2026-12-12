@@ -40,8 +40,9 @@ installed as an APK rather than a package.
 Install the launchers with `install Programs launcher`, and the graphical
 installer menu with `install Programs setup-gui`.
 
-The `-gui` versions need the desktop running. The plain ones work from a
-bare Termux prompt.
+play-gui.sh launher needs a desktop environment running to start
+
+play.sh just works in the terminal
 
 ## Direct install
 
