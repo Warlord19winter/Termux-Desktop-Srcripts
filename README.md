@@ -71,8 +71,18 @@ bash setup.sh install Games factorio ~/storage/downloads/factorio_installer.sh
 | `o2em` | Magnavox Odyssey 2 |
 | `retroarch` | More Emulators via cores |
 
-**Games** — Factorio, Terraria, Starbound, Vintage Story, Morrowind via
-OpenMW, Mindustry, OpenRA, Minecraft via Prism Launcher.
+**Games** 
+
+| Game | Time to install |
+|---|---|
+| `Factorio` ||
+| `Terraria` ||
+| `Starbound` ||
+| `Vintage Story` ||
+| `Morrowind via OpenMW` ||
+| `Mindustry` ||
+| `OpenRA` ||
+| `Minecraft via Prism Launcher` ||
 
 **Programs** — Blender, BCU, the launchers, the graphical installer menu.
 
