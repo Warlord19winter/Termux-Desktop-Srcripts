@@ -40,6 +40,9 @@ bare Termux prompt.
 
 ```
 bash setup.sh install Emulators duckstation
+```
+
+```
 bash setup.sh list Games
 ```
 
