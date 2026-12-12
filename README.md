@@ -82,7 +82,7 @@ bash setup.sh install Games factorio ~/storage/downloads/factorio_installer.sh
 | `Morrowind via OpenMW` ||
 | `Mindustry` ||
 | `OpenRA` ||
-| `Minecraft via Prism Launcher` ||
+| `Minecraft via Prism Launcher` |took 674.060321514s|
 
 **Programs** — Blender, BCU, the launchers, the graphical installer menu.
 
