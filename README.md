@@ -55,6 +55,7 @@ bash setup.sh install Games factorio ~/storage/downloads/factorio_installer.sh
 
 | Emulators |
 |---|---|
+
 | Script | System |
 |---|---|
 | `duckstation` | PlayStation 1 |
