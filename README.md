@@ -58,8 +58,8 @@ bash setup.sh install Games factorio ~/storage/downloads/factorio_installer.sh
 
 **Emulators**
 
-| Script | System |
-|---|---|
+| Script | System | Time to install |
+|---|---|---|
 | `duckstation` | PlayStation 1 |
 | `pcsx-rearmed` | PlayStation 1 |
 | `pcsx2` | PlayStation 2 |
