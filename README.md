@@ -35,8 +35,7 @@ That opens an interactive menu. Start with **Desktop → xfce**, since
 almost everything else needs X11.
 
 You will also need the
-[Termux:X11 app](https://github.com/termux/termux-x11/releases), which is
-installed as an APK rather than a package.
+[Termux:X11 app](https://github.com/termux/termux-x11/releases)
 
 ## The two menus
 
