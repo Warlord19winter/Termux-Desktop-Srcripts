@@ -19,8 +19,15 @@ work. Mali is untested.
 ## Quick start
 
 ```
-pkg update && pkg install curl
+pkg update && pkg upgrade
+```
+```
+pkg install curl
+```
+```
 curl -fsSL https://raw.githubusercontent.com/Warlord19winter/Termux-Desktop-Srcripts/main/setup.sh -o setup.sh
+```
+```
 bash setup.sh
 ```
 
