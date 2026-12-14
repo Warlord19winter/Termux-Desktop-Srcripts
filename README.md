@@ -1,3 +1,6 @@
+## Updates for this repo
+Hollow Knight is now playable on termux
+
 ## You supply your own game files
 
 Nothing here includes copyrighted material. Emulators need their own BIOS
